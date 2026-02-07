@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Will You Be My Valentine? ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.2);
+      padding: 35px;
+      border-radius: 25px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.3);
+      max-width: 360px;
+      z-index: 2;
+    }
+
+    .heart {
+      font-size: 55px;
+      animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    button {
+      padding: 10px 25px;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px;
+      position: relative;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: #6c757d;
+      color: white;
+      position: absolute;
+    }
+
+    #popup {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 3;
+    }
+
+    .popup-box {
+      background: #fff;
+      color: #333;
+      padding: 30px;
+      border-radius: 20px;
+      width: 320px;
+      animation: fade 0.4s;
+      position: relative;
+      text-align: center;
+    }
+
+    @keyframes fade {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .shake {
+      animation: shake 0.4s;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-8px); }
+      100% { transform: translateX(0); }
+    }
+
+    /* FALLING HEARTS */
+    .falling-heart {
+      position: fixed;
+      top: -20px;
+      font-size: 20px;
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="heart">❤️</div>
+    <h1>Will you be my Valentine?</h1>
+    <h2>Bhaveshya 💕</h2>
+    <p>
+      Miles apart, hearts connected.  
+      I just need one answer from you 🥹
+    </p>
+    <button class="yes" onclick="openPopup()">Answer me 💌</button>
+  </div>
+
+  <!-- POPUP -->
+  <div id="popup">
+    <div class="popup-box" id="box">
+      <h3 id="question">Will you be my Valentine? 🥺❤️</h3>
+
+      <button class="yes" onclick="yes()">Yes 💖</button>
+      <button class="no" id="noBtn" onmouseover="runAway()">No 😶</button>
+
+      <p id="response"></p>
+    </div>
+  </div>
+
+  <script>
+    let noCount = 0;
+    const texts = [
+      "No 😶",
+      "Nope 🙄",
+      "Still no? 😤",
+      "WHY 😭",
+      "This hurts 💔",
+      "Okay stop 😡"
+    ];
+
+    function openPopup() {
+      document.getElementById("popup").style.display = "flex";
+    }
+
+    function yes() {
+      document.getElementById("response").innerHTML =
+        "I KNEW IT 😭❤️<br>You chose us, Bhaveshya 💕<br>Forever starts here.";
+      document.getElementById("noBtn").style.display = "none";
+      document.getElementById("question").innerText =
+        "Best decision ever 😌💘";
+
+      startHearts(); // ❤️ START FALLING HEARTS
+    }
+
+    function runAway() {
+      const btn = document.getElementById("noBtn");
+      const box = document.getElementById("box");
+
+      noCount++;
+      btn.innerText = texts[Math.min(noCount, texts.length - 1)];
+
+      const x = Math.random() * 260 - 130;
+      const y = Math.random() * 200 - 100;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+
+      box.classList.add("shake");
+      setTimeout(() => box.classList.remove("shake"), 400);
+    }
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "falling-heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
